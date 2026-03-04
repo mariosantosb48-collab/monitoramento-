@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Enterprise Logistics — Operational Monitor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-row">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div class="brand-info">
+        <h1 class="brand-title">J&T EXPRESS — Monitoramento</h1>
+        <div class="brand-sub muted">Operational Monitoring & Productivity</div>
+      </div>
+    </div>
+    <div class="system-badge">MULTI-BASE</div>
+  </div>
+</header>
+
+<nav class="container tabs-nav">
+  <button class="tab-btn active" data-tab="monitoramento">📊 Monitoramento Diário</button>
+  <button class="tab-btn" data-tab="produtividade">🏆 Produtividade e Ranking</button>
+</nav>
+
+<input id="fileInput" type="file" accept=".xlsx,.xls" multiple hidden />
+
+<main id="tab-monitoramento" class="container tab-content active">
+  <section class="card control-bar">
+    <div class="control-left">
+      <label>Grid:</label>
+      <select id="gridSelector">
+        <option value="1">1x1</option>
+        <option value="2" selected>2x2</option>
+        <option value="3">3x3</option>
+        <option value="4">4x4</option>
+      </select>
+      <label class="btn btn-primary file-label file-label-sm" for="fileInput">IMPORTAR PLANILHAS</label>
+      <div class="download-panel">
+        <button class="btn-secondary" id="downloadToggle">Baixar imagens ▾</button>
+        <div class="download-list" id="downloadList" style="display:none">
+          <label><input type="checkbox" id="selectAllDownloads"> Selecionar todos</label>
+          <div id="downloadItems" class="download-items"></div>
+          <button class="btn-secondary" id="downloadSelected">Baixar selecionados</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-center">
+      <input type="text" id="searchInput" placeholder="Buscar base..." />
+      <button class="search-btn" id="searchBtn">Buscar</button>
+    </div>
+
+    <div class="control-right">
+      <div id="globalSummary">Aguardando dados...</div>
+      <div class="global-chart">
+        <canvas id="globalChart" width="100" height="100"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <div id="emptyState" class="empty-state">
+    <h3>Nenhum dado carregado</h3>
+    <p>Clique em "Importar Planilhas" para gerar os dashboards operacionais.</p>
+  </div>
+
+  <section id="dashboards-content" class="dashboards-list grid-mode"></section>
+</main>
+
+<main id="tab-produtividade" class="container tab-content" style="display: none;">
+  <section class="card">
+    
+    <div class="capture-header" style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h2 class="base-name-value">Ranking de Bases</h2>
+        <div class="report-date muted">Classificação consolidada das unidades</div>
+      </div>
+      
+      <div class="actions-ranking" style="display: flex; gap: 10px;">
+        <button class="btn-secondary" id="btnExportRankExcel" style="background-color: #1f9d55; color: white; border: none;">
+          Excel 📥
+        </button>
+        <button class="btn-secondary" id="btnExportRankImg">
+          Imagem PNG 🖼️
+        </button>
+      </div>
+    </div>
+    
+    <div id="ranking-capture-area" class="data-table-wrapper" style="margin-top: 16px; background: white; padding: 10px; border-radius: 8px;">
+      <table id="table-ranking-data">
+        <thead>
+        <tbody id="ranking-table-body">
+          <tr><td colspan="6" class="t-center muted">Importe planilhas para gerar o ranking.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
